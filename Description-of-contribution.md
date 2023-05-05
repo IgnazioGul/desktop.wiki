@@ -17,7 +17,9 @@ Vast majority of source code is written in **TypeScript (93,5%)** and its framew
 *Link to issue: <https://github.com/desktop/desktop/issues/15840>*
 
 ## Issue description
-When a user attempts to remove a repository from github desktop, the have the option to also remove it from the local disk into the trash. This action can fail, for instance because the repo or one of its files is open in a different application. In case of failure a generic error popup is displayed. The purpose of this issue is to show a dedicated popup that allows the user to directly retry removing the repo to the trash.
+When a user attempts to remove a repository from github desktop, they have the option to also remove it from the local disk into the trash. This action can fail, for instance because the repo or one of its files is open in a different application. In case of failure a generic error popup is displayed.
+
+The purpose of this issue is to show a dedicated popup that allows the user to directly retry removing the repo to the trash. For instance they can close the file that blocks the action in a different application. It saves the user the manual clicks to retry the action.
 
 ## Requirements
 The application already has a workflow for retrying certain actions. The goal is to implement the feature using this workflow. It is also required to create a new popup dialog, because the generic error popup is not longer suitable for this feature.
@@ -45,7 +47,7 @@ The application already has a workflow for retrying certain actions. The goal is
 >>>
 >>📂 remove-repository
 >>>📄 index.ts
->>>📄 remove-repository-retry-dialog.tsx
+>>>📄 remove-repository-retry-dialog.tsx (NEW)
 
 ## Design of the fix
 The existing workflow of retrying actions in case of a specific error looks like this:
@@ -61,8 +63,11 @@ The existing workflow of retrying actions in case of a specific error looks like
 ## Fix source code
 I created a new Error class `RemoveRepositoryError` that extends the `ErrorWithMetadata` class. This error is raised in case the repo could not be removed instead of the generic `Error` class.
 
-In the metadata of this Error I passed a retry action
-In the `error-handler.ts` I created a method `removeRepositoryHandler` that handles the `RemoveRepositoryError` when it's raised. 
+In the metadata of this error I passed the retry action of type `RemoveRepository` I created for this error. It calls the function `removeRepository` in the dispatcher.
+
+In the `error-handler.ts` I created a method `removeRepositoryHandler` that handles the `RemoveRepositoryError` when it's raised. The handler shows a newly created popup `RemoveRepositoryRetryDialog` and passes the retry action to it.
+
+In the new popup there is the error description and buttons to either retry the action or cancel. The method assigned to the retry button calls the retry action that is passed to the `RemoveRepositoryRetryDialog`. So, by this the user can trigger the removal of the repo again.
 
 ## Submit of the fix
 The fix was submitted as a PR here: https://github.com/desktop/desktop/pull/16647
