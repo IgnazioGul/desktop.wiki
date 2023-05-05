@@ -97,6 +97,8 @@ The method assigned to the Remove button calls the retry action that is passed t
 ## Submit of the fix
 The fix was submitted as a PR here: https://github.com/desktop/desktop/pull/16647
 
+Current state: **awaiting a review** by a contributor (5<sup>th</sup> May 2023, 18:36).
+
 # Issue #2 - Clone Directory Messes Up When Changing URL 
 *Link to issue: <https://github.com/desktop/desktop/issues/15842>*
 ## Issue description and Requirements
