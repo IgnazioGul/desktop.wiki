@@ -12,6 +12,61 @@ Project can be classified as big and alive project. Its **contribution** **peak*
 
 ## Technologies
 Vast majority of source code is written in **TypeScript (93,5%)** and its framework **React**. Second most used language is **Sass (5,6%)**. Other than that, *JavaScript, CSS* and *Shell* are also used. To make application cross-platform, using web technologies but still remain in form desktop app, **Electron** framework is used.
+
+# Issue #1 - Add retry option after failed attempt to delete a repo
+*Link to issue: <https://github.com/desktop/desktop/issues/15840>*
+
+## Issue description
+When a user attempts to remove a repository from github desktop, the have the option to also remove it from the local disk into the trash. This action can fail, for instance because the repo or one of its files is open in a different application. In case of failure a generic error popup is displayed. The purpose of this issue is to show a dedicated popup that allows the user to directly retry removing the repo to the trash.
+
+## Requirements
+The application already has a workflow for retrying certain actions. The goal is to implement the feature using this workflow. It is also required to create a new popup dialog, because the generic error popup is not longer suitable for this feature.
+
+## Source code files
+📂 app/src
+>📂 lib
+>>📄 error-with-metadata.ts
+>>📂 stores
+>>>📄 app-store.ts
+>>>
+>📂 models
+>>📄 popup.ts
+>>📄 retry-actions.ts
+>>
+>📂 ui
+>>📄 app.tsx
+>>📂 dispatcher
+>>>📄 dispatcher.ts
+>>>📄 error-handlers.ts
+>>>
+>>📄 index.tsx
+>>📂 local-changes-overwritten
+>>>📄 local-changes-overwritten-dialog.tsx
+>>>
+>>📂 remove-repository
+>>>📄 index.ts
+>>>📄 remove-repository-retry-dialog.tsx
+
+## Design of the fix
+The existing workflow of retrying actions in case of a specific error looks like this:
+- The specific error is a class that extends the superclass `ErrorWithMetadata`. In the metadata of the error a retry action is specified.
+- Retry actions have a type (`RetryActionType` = enum) and some parameters
+- In the `error-handlers.ts` there are the implementations of methods that handle the specific error types. The error handlers are registered to the dispatcher
+- In the `dispatcher.ts` class it is specified what error handler will be executed for the `RetryActionType`
+- Also there are specific types of popups
+- In the error handler the popup is called to be shown
+
+
+
+## Fix source code
+I created a new Error class `RemoveRepositoryError` that extends the `ErrorWithMetadata` class. This error is raised in case the repo could not be removed instead of the generic `Error` class.
+
+In the metadata of this Error I passed a retry action
+In the `error-handler.ts` I created a method `removeRepositoryHandler` that handles the `RemoveRepositoryError` when it's raised. 
+
+## Submit of the fix
+The fix was submitted as a PR here: https://github.com/desktop/desktop/pull/16647
+
 # Issue #2 - Clone Directory Messes Up When Changing URL 
 *Link to issue: <https://github.com/desktop/desktop/issues/15842>*
 ## Issue description and Requirements
