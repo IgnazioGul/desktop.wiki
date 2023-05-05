@@ -85,7 +85,11 @@ In the `error-handler.ts` I created a method `removeRepositoryHandler` that hand
 
 ![image](https://user-images.githubusercontent.com/30997567/236522376-b9f0cf3e-cf99-43d4-92e3-fa9d05a779fe.png)
 
-In the new popup there is the error description and buttons to either retry the action or cancel. The method assigned to the retry button calls the retry action that is passed to the `RemoveRepositoryRetryDialog`. So, by this the user can trigger the removal of the repo again.
+In the new popup there is the error description and buttons to either retry the action or cancel.
+
+![image](https://user-images.githubusercontent.com/30997567/236526768-25df2c7b-a91f-4172-89ce-e4f97f7d9a20.png)
+
+The method assigned to the Remove button calls the retry action that is passed to the `RemoveRepositoryRetryDialog`. So, by this the user can trigger the removal of the repo again.
 
 ![image](https://user-images.githubusercontent.com/30997567/236522487-996b92df-6442-4d6f-829d-7dfe85e60c87.png)
 
