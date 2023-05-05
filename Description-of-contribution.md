@@ -68,6 +68,9 @@ The existing workflow of retrying actions in case of a specific error looks like
 
 
 ## Fix source code
+As stated above 11 files were changed in total. But many changes are only a matter of a few lines of code to make everything work together.
+Therefore in this section I will only describe the core changes of this feature.
+
 I created a new Error class `RemoveRepositoryError` that extends the `ErrorWithMetadata` class.
 
 ![image](https://user-images.githubusercontent.com/30997567/236523073-af18c8be-57a7-43d3-a19f-66ca717b1622.png)
