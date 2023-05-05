@@ -28,31 +28,38 @@ The application already has a workflow for retrying certain actions. The goal is
 📂 app/src
 >📂 lib
 >>📄 error-with-metadata.ts
+>>
 >>📂 stores
 >>>📄 app-store.ts
 >>>
 >📂 models
 >>📄 popup.ts
+>>
 >>📄 retry-actions.ts
 >>
 >📂 ui
 >>📄 app.tsx
+>>
 >>📂 dispatcher
 >>>📄 dispatcher.ts
+>>>
 >>>📄 error-handlers.ts
 >>>
 >>📄 index.tsx
+>>
 >>📂 local-changes-overwritten
 >>>📄 local-changes-overwritten-dialog.tsx
 >>>
 >>📂 remove-repository
 >>>📄 index.ts
+>>>
 >>>📄 remove-repository-retry-dialog.tsx (NEW)
+
 
 ## Design of the fix
 The existing workflow of retrying actions in case of a specific error looks like this:
 - The specific error is a class that extends the superclass `ErrorWithMetadata`. In the metadata of the error a retry action is specified.
-- Retry actions have a type (`RetryActionType` = enum) and some parameters
+- Retry actions have a enum type `RetryActionType` and some parameters
 - In the `error-handlers.ts` there are the implementations of methods that handle the specific error types. The error handlers are registered to the dispatcher
 - In the `dispatcher.ts` class it is specified what error handler will be executed for the `RetryActionType`
 - Also there are specific types of popups
