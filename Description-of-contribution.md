@@ -68,13 +68,27 @@ The existing workflow of retrying actions in case of a specific error looks like
 
 
 ## Fix source code
-I created a new Error class `RemoveRepositoryError` that extends the `ErrorWithMetadata` class. This error is raised in case the repo could not be removed instead of the generic `Error` class.
+I created a new Error class `RemoveRepositoryError` that extends the `ErrorWithMetadata` class.
+
+![image](https://user-images.githubusercontent.com/30997567/236523073-af18c8be-57a7-43d3-a19f-66ca717b1622.png)
+
+This error is raised in case the repo could not be removed instead of the generic `Error` class.
+
+![image](https://user-images.githubusercontent.com/30997567/236523385-d79faf6f-5835-4330-9373-9739127168e6.png)
+
 
 In the metadata of this error I passed the retry action of type `RemoveRepository` I created for this error. It calls the function `removeRepository` in the dispatcher.
 
+![image](https://user-images.githubusercontent.com/30997567/236522107-e030e9f2-9b0b-4239-b740-912195e6c6c9.png)
+
 In the `error-handler.ts` I created a method `removeRepositoryHandler` that handles the `RemoveRepositoryError` when it's raised. The handler shows a newly created popup `RemoveRepositoryRetryDialog` and passes the retry action to it.
 
+![image](https://user-images.githubusercontent.com/30997567/236522376-b9f0cf3e-cf99-43d4-92e3-fa9d05a779fe.png)
+
 In the new popup there is the error description and buttons to either retry the action or cancel. The method assigned to the retry button calls the retry action that is passed to the `RemoveRepositoryRetryDialog`. So, by this the user can trigger the removal of the repo again.
+
+![image](https://user-images.githubusercontent.com/30997567/236522487-996b92df-6442-4d6f-829d-7dfe85e60c87.png)
+
 
 ## Submit of the fix
 The fix was submitted as a PR here: https://github.com/desktop/desktop/pull/16647
