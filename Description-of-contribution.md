@@ -25,6 +25,8 @@ The purpose of this issue is to show a dedicated popup that allows the user to d
 The application already has a workflow for retrying certain actions. The goal is to implement the feature using this workflow. It is also required to create a new popup dialog, because the generic error popup is not longer suitable for this feature.
 
 ## Source code files
+11 files were changed. Some of them only have minor changes that are needed to make everything work together.
+
 📂 app/src
 >📂 lib
 >>📄 error-with-metadata.ts
@@ -63,12 +65,15 @@ The existing workflow of retrying actions in case of a specific error looks like
 - In the `error-handlers.ts` there are the implementations of methods that handle the specific error types. The error handlers are registered to the dispatcher
 - In the `dispatcher.ts` class it is specified what error handler will be executed for the `RetryActionType`
 - Also there are specific types of popups
-- In the error handler the popup is called to be shown
+- In the error handler the popup is called to be shown and the retry action is passed as parameter
+- The user can perform the retry action from the popup dialog
 
+For the new feature I followed this workflow. The UML sequence diagram below shows the workflow for this feature.
 
+![CES drawio](https://user-images.githubusercontent.com/30997567/236633874-46debac2-8adc-429c-9b04-bfa7e043ca98.png)
 
 ## Fix source code
-As stated above 11 files were changed in total. But many changes are only a matter of a few lines of code to make everything work together.
+As stated above 11 files were changed in total. But some changes are only a matter of a few lines of code to make everything work together.
 Therefore in this section I will only describe the core changes of this feature.
 
 I created a new Error class `RemoveRepositoryError` that extends the `ErrorWithMetadata` class.
