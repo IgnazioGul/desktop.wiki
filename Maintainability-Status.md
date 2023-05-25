@@ -1,10 +1,13 @@
 # Issue #1 - Add retry option after failed attempt to delete a repo
+
+This issue was a request to implement a new feature. The description is short and straightforward. The implementation, on the other hand, turned out to go deeper than it seemed. It was necessary to understand the existing workflow for retry actions and follow it. There was no documentation available that described this particular workflow. Thus, the challenge was to understand the process only by the source code and extend it with the new feature. The code has short comments that are helpful to a certain degree, but not entirely consequent and thorough. Regarding the community support, I got quick replies. I had some interchange with developers that advised me against taking issues, I expressed my interest on. Finally, I found this issue, that was suitable. However, my pull request was not yet accepted. It seems that I opened it in a point of time, where the team is short on resources, because the stack of open PRs grew to 17 in the last weeks.
+
 | Category          | Score  | Notes  |
 |-------------------|:--:|---|
-| Documentation     |   |   |
-| Issue Description |   |   |
-| Source Code       |   |   |
-| Community Support |   |   |
+| Documentation     | **F**  | not available for my feature  |
+| Issue Description | **B**  | solution could have been described more detailed  |
+| Source Code       | **B**  | clean code, but sometimes lacks of descriptive comments  |
+| Community Support | **B**  | quick replies and recommendations, but PR not yet reviewed  |
 
 # Issue #2 - Clone Directory Messes Up When Changing URL
 | Category          | Score  | Notes  |
