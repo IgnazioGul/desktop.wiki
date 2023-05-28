@@ -141,11 +141,16 @@ One of the contributors of the project suggested to rewrite the logic of the par
 
 Since parsing is made with the use of regex to extract the three parts from the URL, we thought that it would certainly be possible to build a regex that extracts the correct information only on a correct URL, otherwise returns NULL.
 
-With a fix of that type, it would be possible to fix a parsing method that is used in many points with the minimum impact on the source code and without twisting the logic of the actual parsing. This also allows to re-use the existing unit test for the regression testing after the code change.
+With a fix of that type, it would be possible to fix a parsing method that is used in many points of the application with the minimum impact on the source code and without twisting the logic of the actual parsing. This also allows to re-use the existing unit test for the regression testing after the code change, however additional test cases have been added in order to cover the invalid URLs taken in consideration in this fix.
+
+
 ## Changes of source code files
 The fix was applied to the file `app/src/lib/remote-parsing.ts`, which contains the regex utilized to extract hostname, owner and `repo\_name` from the Git URL.
 
 ![obrázok](https://user-images.githubusercontent.com/92673342/236513204-2c42bf22-d737-4807-888a-d64da7a3dfcd.png)
+
+The additional test cases have been added in the file `app/test/unit/remote-parsing-test.ts`:
+![image](https://github.com/IgnazioGul/desktop/assets/75915438/6f618086-f540-4c70-b68e-3a150872beaa)
 
 ## Pull request
 The pull request is available at the following url: [Clone Directory Messes Up When Changing URL by IgnazioGul · Pull Request #16633 · desktop/desktop (github.com)](https://github.com/desktop/desktop/pull/16633).
