@@ -157,7 +157,7 @@ The pull request is available at the following url: [Clone Directory Messes Up W
 
 It describes briefly the issue, the fix and has a POC attached.
 
-Current state: **awaiting a review** by a contributor (3<sup>rd</sup> May 2023, 17:43).
+Current state: **Merged** by a contributor (29<sup>th</sup> May 2023).
 
 
 # Issue #3 - Link to editor settings on the tutorial screen
